@@ -3,33 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Как удалить аккаунт в приложении - SoloCRM</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Удаление аккаунта SoloCRM</title>
+  <meta name="description" content="Как удалить аккаунт SoloCRM в приложении или по запросу на почту, что удаляется и что остаётся.">
+  <!-- Обновлено 29.11.2026 под версию 2.0: удаление в Профиле, запрос без приложения на support@solocrm.org,
+       честно - что удаляется сразу и что остаётся (подписка магазина, резервные копии 30 дней, записи в чужих командах). -->
+  <style>
+    :root {
+      --bg: #F4F5F7; --surface: #FFFFFF; --ink: #1B1E24; --muted: #5B6170; --line: #E1E4EA;
+      --accent: #2457C5; --warn-bg: #FFF1DC; --warn-ink: #8F4A00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121418; --surface: #1B1E24; --ink: #ECEEF2; --muted: #A3A9B6; --line: #2C313A;
+              --accent: #8DB0FF; --warn-bg: #3A2A12; --warn-ink: #FFC27A; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+           font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+           padding: 32px max(16px, env(safe-area-inset-left)) 48px max(16px, env(safe-area-inset-right)); }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--ink); display: grid; place-items: center; }
+    .logo span { width: 12px; height: 18px; border: 2px solid var(--bg); border-radius: 3px; }
+    .langs { display: flex; gap: 6px; }
+    .langs button { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+                    border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+    .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    h1 { font-size: clamp(26px, 5vw, 32px); line-height: 1.2; margin: 8px 0 0; }
+    h2 { font-size: 19px; margin: 0 0 8px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .lead { color: var(--muted); margin: 0; }
+    ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+    .note { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+    .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+    .mail { font-weight: 700; color: var(--accent); user-select: all; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 8px; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
-<body class="bg-gray-50 min-h-screen flex items-center justify-center px-4">
-  <div class="bg-white max-w-lg mx-auto rounded-xl shadow-md p-8 space-y-6">
-    <h1 class="text-2xl font-semibold text-gray-800 mb-2">Как удалить свой аккаунт в <span class="text-blue-600">SoloCRM</span></h1>
-    <ol class="list-decimal list-inside text-gray-700 space-y-1">
-      <li>Откройте приложение и перейдите на страницу кабинета.</li>
-      <li>Нажмите кнопку <b>«Удалить»</b>.</li>
-      <li>Подтвердите удаление аккаунта.</li>
-    </ol>
-    <div>
-      <h2 class="text-lg font-medium mt-4 mb-1 text-gray-800">Какие данные будут удалены</h2>
-      <p class="text-gray-700">
-        Вся информация профиля (логин, e-mail) будет полностью удалена с наших серверов.<br>
-        После удаления никакие личные данные не сохраняются. Удаление происходит немедленно.
-      </p>
-    </div>
-    <div class="pt-4 border-t border-gray-200">
-      <p class="text-gray-700 text-sm">
-        Если у вас есть вопросы, пожалуйста, свяжитесь с нами: 
-        <a href="mailto:[your-support@email.com]" class="text-blue-600 underline">aann04185@gmail.com</a>
-      </p>
-    </div>
-    <div class="pt-2 text-xs text-gray-400">
-      © 2025, SoloCRM, разработчик Ayan Nukenov
-    </div>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo"><span></span></div>SoloCRM</div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-set="kk">ҚАЗ</button>
+        <button type="button" data-set="ru">РУС</button>
+        <button type="button" data-set="en">ENG</button>
+      </div>
+    </header>
+
+    <!-- ===================== РУССКИЙ ===================== -->
+    <main data-lang="ru">
+      <div class="wrap">
+        <h1>Удаление аккаунта SoloCRM</h1>
+        <p class="lead">Удалить аккаунт можно в любой момент: в приложении или запросом на почту, если приложения под рукой нет.</p>
+
+        <section class="card">
+          <h2>В приложении</h2>
+          <ol>
+            <li>Откройте SoloCRM и нажмите на своё имя вверху Кабинета: откроется Профиль.</li>
+            <li>Пролистайте вниз и нажмите «Удалить аккаунт».</li>
+            <li>Подтвердите удаление.</li>
+          </ol>
+          <p class="note">В версиях до 2.0 кнопка «Удалить аккаунт» находится внизу Кабинета.</p>
+        </section>
+
+        <section class="card">
+          <h2>Без приложения</h2>
+          <p>Напишите на <span class="mail">support@solocrm.org</span> с темой «Удаление аккаунта» и укажите почту или способ входа (Apple, Google, код на почту), с которым вы пользуетесь SoloCRM. Мы можем попросить подтвердить, что аккаунт ваш. Удалим в течение 7 дней и сообщим об этом.</p>
+        </section>
+
+        <section class="card">
+          <h2>Что удаляется сразу и навсегда</h2>
+          <ul>
+            <li>Профиль: имя, почта, способы входа, настройки.</li>
+            <li>Заказы, клиенты, бонусы клиентов, расходы, бюджеты, цели.</li>
+            <li>Каталог, склад, движения и ревизии, фото.</li>
+            <li>Аналитика и отчёты SolAI.</li>
+            <li>Команды, где вы владелец, со всем содержимым: заказы, клиенты, расходы, чат.</li>
+            <li>Номер WhatsApp отключается, Telegram-бот удаляется.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Что остаётся</h2>
+          <ul>
+            <li><b>Подписка в App Store или Google Play сама не отменяется.</b> Отмените её в магазине: на iPhone «Настройки» → ваше имя → «Подписки»; на Android Google Play → профиль → «Платежи и подписки» → «Подписки».</li>
+            <li>Зашифрованные резервные копии базы удаляются автоматически через 30 дней.</li>
+            <li>Записи, которые вы сделали в чужой команде (заказы, клиенты, сообщения), остаются у этой команды: они принадлежат её владельцу.</li>
+            <li>Сведения о покупках хранятся у Apple и Google по их правилам.</li>
+          </ul>
+        </section>
+
+        <div class="warn">Восстановить удалённый аккаунт нельзя. Если нужны данные, сначала выгрузите их в Excel: Финансы, Расходы и Склад в приложении (тарифы Pro и Ultra).</div>
+      </div>
+    </main>
+
+    <!-- ===================== ҚАЗАҚША ===================== -->
+    <main data-lang="kk" hidden>
+      <div class="wrap">
+        <h1>SoloCRM аккаунтын жою</h1>
+        <p class="lead">Аккаунтты кез келген уақытта жоюға болады: қолданбада немесе қолданба жоқ болса, поштаға сұрау жазып.</p>
+
+        <section class="card">
+          <h2>Қолданбада</h2>
+          <ol>
+            <li>SoloCRM-ді ашып, Кабинеттің жоғарғы жағындағы атыңызды басыңыз: Профиль ашылады.</li>
+            <li>Төмен айналдырып, «Аккаунтты жою» батырмасын басыңыз.</li>
+            <li>Жоюды растаңыз.</li>
+          </ol>
+          <p class="note">2.0 нұсқасына дейін «Аккаунтты жою» батырмасы Кабинеттің төменгі жағында орналасқан.</p>
+        </section>
+
+        <section class="card">
+          <h2>Қолданбасыз</h2>
+          <p><span class="mail">support@solocrm.org</span> мекенжайына «Аккаунтты жою» тақырыбымен жазып, SoloCRM-ге кіретін поштаңызды немесе кіру тәсілін (Apple, Google, поштаға код) көрсетіңіз. Аккаунт сіздікі екенін растауды сұрауымыз мүмкін. 7 күн ішінде жойып, хабарлаймыз.</p>
+        </section>
+
+        <section class="card">
+          <h2>Бірден және біржола жойылады</h2>
+          <ul>
+            <li>Профиль: аты, поштасы, кіру тәсілдері, баптаулар.</li>
+            <li>Тапсырыстар, клиенттер, клиенттердің бонустары, шығындар, бюджеттер, мақсаттар.</li>
+            <li>Каталог, қойма, қозғалыс пен түгендеулер, фотолар.</li>
+            <li>SolAI талдауы мен есептері.</li>
+            <li>Сіз иесі болып табылатын командалар бүкіл мазмұнымен: тапсырыстар, клиенттер, шығындар, чат.</li>
+            <li>WhatsApp нөмірі ажыратылады, Telegram-бот жойылады.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Не қалады</h2>
+          <ul>
+            <li><b>App Store немесе Google Play-дегі жазылым өздігінен тоқтамайды.</b> Оны дүкенде тоқтатыңыз: iPhone-да «Баптаулар» → атыңыз → «Жазылымдар»; Android-та Google Play → профиль → «Төлемдер және жазылымдар» → «Жазылымдар».</li>
+            <li>Деректер қорының шифрланған сақтық көшірмелері 30 күннен кейін автоматты түрде жойылады.</li>
+            <li>Басқа біреудің командасында жасаған жазбаларыңыз (тапсырыстар, клиенттер, хабарламалар) сол командада қалады: олар оның иесіне тиесілі.</li>
+            <li>Сатып алулар туралы мәліметтер Apple мен Google-да олардың ережелері бойынша сақталады.</li>
+          </ul>
+        </section>
+
+        <div class="warn">Жойылған аккаунтты қалпына келтіру мүмкін емес. Деректер қажет болса, алдымен оларды Excel-ге жүктеңіз: қолданбадағы Қаржы, Шығындар және Қойма (Pro және Ultra тарифтері).</div>
+      </div>
+    </main>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <main data-lang="en" hidden>
+      <div class="wrap">
+        <h1>Deleting your SoloCRM account</h1>
+        <p class="lead">You can delete your account at any time: in the app, or by email if you don't have the app at hand.</p>
+
+        <section class="card">
+          <h2>In the app</h2>
+          <ol>
+            <li>Open SoloCRM and tap your name at the top of the Dashboard to open your Profile.</li>
+            <li>Scroll down and tap “Delete account”.</li>
+            <li>Confirm the deletion.</li>
+          </ol>
+          <p class="note">In versions before 2.0 the “Delete account” button is at the bottom of the Dashboard.</p>
+        </section>
+
+        <section class="card">
+          <h2>Without the app</h2>
+          <p>Email <span class="mail">support@solocrm.org</span> with the subject “Account deletion” and tell us the email or sign-in method (Apple, Google, email code) you use for SoloCRM. We may ask you to confirm that the account is yours. We will delete it within 7 days and let you know.</p>
+        </section>
+
+        <section class="card">
+          <h2>Deleted immediately and permanently</h2>
+          <ul>
+            <li>Your profile: name, email, sign-in methods, settings.</li>
+            <li>Orders, clients, client bonuses, expenses, budgets, goals.</li>
+            <li>Catalog, stock, movements and stocktakes, photos.</li>
+            <li>SolAI analytics and reports.</li>
+            <li>Teams you own, with everything in them: orders, clients, expenses, chat.</li>
+            <li>Your WhatsApp number is disconnected and your Telegram bot is deleted.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>What remains</h2>
+          <ul>
+            <li><b>Your App Store or Google Play subscription is not cancelled automatically.</b> Cancel it in the store: on iPhone, Settings → your name → Subscriptions; on Android, Google Play → profile → Payments &amp; subscriptions → Subscriptions.</li>
+            <li>Encrypted database backups are deleted automatically after 30 days.</li>
+            <li>Records you created in someone else's team (orders, clients, messages) stay with that team, as they belong to its owner.</li>
+            <li>Purchase records are kept by Apple and Google under their own rules.</li>
+          </ul>
+        </section>
+
+        <div class="warn">A deleted account cannot be restored. If you need your data, export it to Excel first: Finance, Expenses and Stock in the app (Pro and Ultra plans).</div>
+      </div>
+    </main>
+
+    <footer>
+      <span data-lang="ru">Вопросы:</span><span data-lang="kk" hidden>Сұрақтар:</span><span data-lang="en" hidden>Questions:</span>
+      <span class="mail">support@solocrm.org</span> · © 2026 SoloCRM, ИП ANTECH
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var LANGS = ['ru', 'kk', 'en'];
+      var KEY = 'soloCrmLang';
+      function pick() {
+        try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) !== -1) return saved; } catch (e) {}
+        var nav = (navigator.language || 'ru').slice(0, 2).toLowerCase();
+        return LANGS.indexOf(nav) !== -1 ? nav : 'en';
+      }
+      function show(lang) {
+        var nodes = document.querySelectorAll('[data-lang]');
+        for (var i = 0; i < nodes.length; i++) nodes[i].hidden = nodes[i].getAttribute('data-lang') !== lang;
+        var btns = document.querySelectorAll('[data-set]');
+        for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-set') === lang ? 'true' : 'false');
+        document.documentElement.lang = lang;
+        document.title = { ru: 'Удаление аккаунта SoloCRM', kk: 'SoloCRM аккаунтын жою', en: 'Deleting your SoloCRM account' }[lang];
+      }
+      var btns = document.querySelectorAll('[data-set]');
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener('click', function () {
+          var l = this.getAttribute('data-set');
+          try { localStorage.setItem(KEY, l); } catch (e) {}
+          show(l);
+        });
+      }
+      show(pick());
+    })();
+  </script>
 </body>
 </html>
