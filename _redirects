@@ -1,0 +1,3 @@
+# С 29.11.2026 страница удаления аккаунта живёт на solocrm.org/delete-account (сайт solocrm-market).
+# index.html в этом репозитории остаётся источником текста: solocrm-market копирует его командой npm run sync:docs.
+/*  https://solocrm.org/delete-account  301!
